@@ -28,6 +28,7 @@ function City() {
     }, [id]
   )
 
+  // Destructuring the currentCity object to get the cityName, emoji, date, and notes properties
   const { cityName, emoji, date, notes } = currentCity;
 
   if (isLoading) return <Spinner />;
