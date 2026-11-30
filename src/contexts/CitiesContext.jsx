@@ -26,6 +26,7 @@ function CitiesProvider({ children }) {
   // const [isLoading, setIsLoading] = useState(false);
   // const [currentCity, setCurrentCity] = useState({});
 
+  // Fetch cities from the API when the component mounts
   useEffect(function () {
     async function fetchCities() {
       try {
