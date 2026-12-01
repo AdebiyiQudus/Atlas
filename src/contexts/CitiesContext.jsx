@@ -55,7 +55,7 @@ function CitiesProvider({ children }) {
       setIsLoading(false);
     }
   }
-
+// Function to create a new city entry in the API and update the state
     async function createCity(newCity) {
      try {
       setIsLoading(true);
