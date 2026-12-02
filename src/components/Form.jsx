@@ -46,6 +46,7 @@ function Form() {
   useEffect(function () {
     if (!lat || !lng) return;
 
+    // Geocoding is the process of converting a physical address or place name into geographical coordinates 
    async function fetchCityData() {
     try {
       setIsLoadingGeocoding(true);
