@@ -77,6 +77,7 @@ function Form() {
    fetchCityData();
  }, [lat, lng]);
 
+ // Handle form submission
  async function handleSubmit(e) {
   e.preventDefault();
  
