@@ -19,6 +19,7 @@ import { useGeolocation } from "../hooks/useGeoLocation";
 import { useUrlPosition } from "../hooks/useUrlPosition";
 import Button from "./Button";
 
+// Map component
 function Map() {
   const { cities } = useCities();
   const [mapPosition, setMapPosition] = useState([40, 0]); // Default position (latitude, longitude)
