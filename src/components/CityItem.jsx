@@ -3,7 +3,6 @@ import styles from "./CityItem.module.css";
 import { Link } from "react-router-dom";
 import { useCities } from "../contexts/CitiesContext";
 
-
 const formatDate = (date) =>
   new Intl.DateTimeFormat("en", {
     day: "numeric",
@@ -43,7 +42,7 @@ function CityItem({ city }) {
         aria-label={cityName}
       />
     </span>
-
+    
       <h3 className={styles.name}>{cityName}</h3>
       <time className={styles.date}>({formatDate(date)})</time>
       <button 
