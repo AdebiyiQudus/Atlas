@@ -14,15 +14,13 @@ const InitialState = {
 
 // Reducer function to manage state updates
 function reducer(state, action) {
-  switch (action.type) {
-    case "SET_CITIES":
-      return { ...state, cities: action.payload };                                                                                                                                              
-  }
+  
 }
 
 function CitiesProvider({ children }) {
   const[{ cities, isLoading, currentCity }, dispatch] =
    useReducer(reducer, InitialState);
+   
   // const [cities, setCities] = useState([]);
   // const [isLoading, setIsLoading] = useState(false);
   // const [currentCity, setCurrentCity] = useState({});
