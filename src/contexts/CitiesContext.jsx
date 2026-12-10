@@ -1,3 +1,4 @@
+// useCities is a custom hook that allow access to citiesContext data
 import { createContext, useState, useEffect,
   useReducer, useContext } from "react";
 
