@@ -2,7 +2,8 @@
 // searchParams.get() - It is used to get the value of a specific query parameter from the URL.
 // useNavigate() hook allows you to navigate from one page/route to another using JavaScript, instead of clicking a <Link>.(Ability to navigate)
 // useMap() hook allows React components to gain direct access to the Leaflet map instance and handle things like zooming, panning, and markers.
-// useMapEvents() hook allows React components to listen for and respond to events on the Leaflet map instance, such as clicks, drags, and zooms.
+// useMapEvents() hook allows React components to listen for and respond to events on the Leaflet map instance, such as clicks, drags, and zooms
+// useUrlPosition() hook allows React components to read the latitude and longitude from the URL.
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
