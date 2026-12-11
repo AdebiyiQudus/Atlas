@@ -60,9 +60,9 @@ function CitiesProvider({ children }) {
      try {
       setIsLoading(true);
       const res = await fetch(`${BASE_URL}/cities`, {
-        method: "POST",
+        method: "POST", // Update the server state
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json", // Tells the server the data format request
         },
         body: JSON.stringify(newCity),
       });
