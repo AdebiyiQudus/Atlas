@@ -5,6 +5,7 @@
 // useMapEvents() hook allows React components to listen for and respond to events on the Leaflet map instance, such as clicks, drags, and zooms
 // useUrlPosition() hook allows React components to read the latitude and longitude from the URL.
 // navigate() function allows you to navigate to a different route or URL within your application
+// useEffect() is simply a synchronization mechanism
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
