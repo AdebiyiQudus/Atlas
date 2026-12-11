@@ -102,7 +102,7 @@ function Map() {
 function  ChangePosition({ position }) {
   const map = useMap();
   map.setView(position);
-  return null;
+  return null; // return no visible UI  in this component only controls the map
 }
 
 function DetectClick() {
