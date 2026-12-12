@@ -122,3 +122,11 @@ function useCities() {
 }
 
 export { CitiesProvider, useCities };
+
+// Update error message from the server (API fetch)
+// catch (err) {
+//   dispatch({
+//     type: "rejected",
+//     payload: err.message,
+//   });
+// }
