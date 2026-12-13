@@ -101,6 +101,7 @@ function CitiesProvider({ children }) {
         cities,
         isLoading,
         currentCity,
+        error,
         getCity,
         createCity,
         deleteCity,
@@ -129,3 +130,4 @@ export { CitiesProvider, useCities };
 //   });
 // }
 
+// Cases (loading, city/loaded, cities/created, deleted, rejected) 
