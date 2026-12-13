@@ -1,4 +1,5 @@
 // useCities is a custom hook that allow access to citiesContext data
+// Pass in all the state and the dispatch function inside the context provider value, and then we can use the dispatch function inside the component to update state
 import { createContext, useState, useEffect,
   useReducer, useContext } from "react";
 
@@ -21,10 +22,6 @@ function reducer(state, action) {
 function CitiesProvider({ children }) {
   const[{ cities, isLoading, currentCity }, dispatch] =
    useReducer(reducer, InitialState);
-   
-  // const [cities, setCities] = useState([]);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [currentCity, setCurrentCity] = useState({});
 
   // Fetch cities from the API when the component mounts
   useEffect(function () {
