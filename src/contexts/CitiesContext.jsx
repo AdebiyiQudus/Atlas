@@ -12,6 +12,7 @@ const InitialState = {
   cities: [],
   isLoading: false,
   currentCity: {},
+  error: "",
 }   
 
 // Reducer function to manage state updates
@@ -20,7 +21,7 @@ function reducer(state, action) {
 }
 
 function CitiesProvider({ children }) {
-  const[{ cities, isLoading, currentCity }, dispatch] =
+  const[{ cities, isLoading, currentCity, error }, dispatch] =
    useReducer(reducer, InitialState);
 
   // Fetch cities from the API when the component mounts
@@ -127,3 +128,4 @@ export { CitiesProvider, useCities };
 //     payload: err.message,
 //   });
 // }
+
