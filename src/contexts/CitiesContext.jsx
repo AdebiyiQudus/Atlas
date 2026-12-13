@@ -17,7 +17,14 @@ const InitialState = {
 
 // Reducer function to manage state updates
 function reducer(state, action) {
-  
+  switch (action.type) {
+    case "loading":
+      return { ...state, isLoading: true };
+    case "city/loaded":
+      return { ...state, isLoading: false };
+    case "rejected":
+      return { ...state, isLoading: false, error: action.payload };
+  }
 }
 
 function CitiesProvider({ children }) {
