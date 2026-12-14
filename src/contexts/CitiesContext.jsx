@@ -23,13 +23,14 @@ function reducer(state, action) {
       case "cities/loaded":
       return { ...state, isLoading: false, cities: action.payload };
     case "city/loaded":
-      return { ...state, isLoading: false };
+      return { ...state, isLoading: false, currentCity: action.payload };
     case "city/created":
       return { ...state, isLoading: false,
-         cities: [...state.cities, action.payload] };
+         cities: [...state.cities, action.payload], currentCity: action.payload };
     case "city/deleted":
       return { ...state, isLoading: false,
-         cities: state.cities.filter((city) => city.id !== action.payload) };
+         cities: state.cities.filter((city) => city.id !== action.payload),
+        currentCity: {} };
     case "rejected":
       return { ...state, isLoading: false, error: action.payload };
   }
@@ -42,11 +43,12 @@ function CitiesProvider({ children }) {
   // Fetch cities from the API when the component mounts
   useEffect(function () {
     async function fetchCities() {
+      dispatch({ type: "loading" });
+
       try {
-        dispatch({ type: "loading" });
         const res = await fetch(`${BASE_URL}/cities`);
         const data = await res.json();
-        setCities(data);
+        
       } catch {
         alert("There was an error loading data...");
       } finally {
