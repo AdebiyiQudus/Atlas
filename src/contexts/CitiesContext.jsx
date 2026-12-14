@@ -57,6 +57,7 @@ function CitiesProvider({ children }) {
   }, []);
 
     async function getCity(id) {
+      if (currentCity.id === id) return; 
       dispatch({ type: "loading" });
 
      try {

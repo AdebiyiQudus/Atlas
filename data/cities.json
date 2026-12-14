@@ -74,16 +74,17 @@
       "id": 12345678
     },
     {
-      "cityName": "Cantalice",
+      "cityName": "Rome",
       "country": "Italy",
+      "countryCode": "IT",
       "emoji": "IT",
-      "date": "2026-10-25T02:07:39.114Z",
-      "notes": "",
+      "date": "2026-12-14T00:51:09.639Z",
+      "notes": "Milan visit",
       "position": {
-        "lat": "42.468239546972164",
-        "lng": "12.895075520740209"
+        "lat": "41.8340656008231",
+        "lng": "13.048473586203084"
       },
-      "id": 98443202
+      "id": 98443204
     }
   ]
 }
