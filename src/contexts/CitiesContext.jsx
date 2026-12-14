@@ -57,6 +57,7 @@ function CitiesProvider({ children }) {
   }, []);
 
     async function getCity(id) {
+  // If the current city is already exist in the city list (cities), don't fetch again
       if (currentCity.id === id) return; 
       dispatch({ type: "loading" });
 
