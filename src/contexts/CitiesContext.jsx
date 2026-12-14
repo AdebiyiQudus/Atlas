@@ -48,32 +48,29 @@ function CitiesProvider({ children }) {
       try {
         const res = await fetch(`${BASE_URL}/cities`);
         const data = await res.json();
-        
+        dispatch({ type: "cities/loaded", payload: data });
       } catch {
-        alert("There was an error loading data...");
-      } finally {
-        setIsLoading(false);
+        dispatch({ type: "rejected", payload: "There was an error loading data..." });
       }
     }
     fetchCities();
   }, []);
 
     async function getCity(id) {
+      dispatch({ type: "loading" });
+
      try {
-      setIsLoading(true);
       const res = await fetch(`${BASE_URL}/cities/${id}`);
       const data = await res.json();
-      setCurrentCity(data);
+      dispatch({ type: "city/loaded", payload: data });
     } catch {
-      alert("There was an error fetching the city...");
-    } finally {
-      setIsLoading(false);
-    }
+      dispatch({ type: "rejected", payload: "There was an error fetching the city..." });
+    } 
   }
 // Function to create a new city entry in the API and update the state
     async function createCity(newCity) {
+      dispatch({ type: "loading" });
      try {
-      setIsLoading(true);
       const res = await fetch(`${BASE_URL}/cities`, {
         method: "POST", // Update the server state
         headers: {
@@ -85,30 +82,26 @@ function CitiesProvider({ children }) {
 
      // Fixed console.log so you can see the server response (including the ID)
      console.log(data);
-      setCities((cities) => [...cities, data]);
+      dispatch({ type: "city/created", payload: data });
 
     } catch {
-      alert("There was an error loading data...");
-    } finally {
-      setIsLoading(false);
+      dispatch({ type: "rejected", payload: "There was an error creating the city..." });
     }
   }
    
   // Function to delete a city by ID
     async function deleteCity(id) {
+      dispatch({ type: "loading" });
+
      try {
-      setIsLoading(true);
       await fetch(`${BASE_URL}/cities/${id}`, {
         method: "DELETE",
       });
 // Loop through the cities and filter out the deleted city by the ID clicked, then update the state
-      setCities((cities) => cities.filter((city) => 
-        city.id !== id));
+      dispatch({ type: "city/deleted", payload: id });
 
     } catch {
-      alert("There was an error deleting data...");
-    } finally {
-      setIsLoading(false);
+      dispatch({ type: "rejected", payload: "There was an error deleting the city..." });
     }
   }
 
