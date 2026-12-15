@@ -18,6 +18,13 @@ function reducer(state, action) {
   }
 }
 
+const FAKE_USER = {
+  name: "Qudus",
+  email: "qudusadebiyi@example.com",
+  password: "qwerty",
+  avatar: "https://i.pravatar.cc/100?u=zz",
+};
+
 function AuthProvider({ children }) {
   const [{ user, isAuthenticated }, dispatch] = 
   useReducer(reducer, InitialState);
