@@ -1,12 +1,7 @@
 import styles from "./User.module.css";
 import { useAuth } from "../contexts/FakeAuthContexts";
 
-const FAKE_USER = {
-  name: "Qudus",
-  email: "qudus@example.com",
-  password: "adebiyi",
-  avatar: "https://i.pravatar.cc/100?u=zz",
-};
+
 
 function User() {
   const { user, logout } = useAuth();
