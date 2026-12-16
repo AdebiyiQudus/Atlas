@@ -1,16 +1,19 @@
 import styles from "./User.module.css";
+import { useAuth } from "../contexts/FakeAuthContexts";
 
 const FAKE_USER = {
   name: "Qudus",
-  email: "qudusadebiyi@example.com",
-  password: "qwerty",
+  email: "qudus@example.com",
+  password: "adebiyi",
   avatar: "https://i.pravatar.cc/100?u=zz",
 };
 
 function User() {
-  const user = FAKE_USER;
+  const { user, logout } = useAuth();
 
-  function handleClick() {}
+  function handleClick() {
+    logout();
+  }
 
   return (
     <div className={styles.user}>
