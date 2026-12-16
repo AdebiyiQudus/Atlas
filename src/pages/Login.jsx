@@ -3,7 +3,7 @@ import PageNav from "../components/PageNav";
 import styles from "./Login.module.css";
 import { useAuth } from "../contexts/FakeAuthContexts";
 import Button from "../components/Button";
-import { useNavigate } from "react-router-dom";
+import { replace, useNavigate } from "react-router-dom";
 
 export default function Login() {
   // PRE-FILL FOR DEV PURPOSES
@@ -21,7 +21,7 @@ export default function Login() {
 
   useEffect(
     function() {
-    if (isAuthenticated) navigate("/app");
+    if (isAuthenticated) navigate("/app", {replace: true});
   }, 
     [isAuthenticated, navigate]
   );
