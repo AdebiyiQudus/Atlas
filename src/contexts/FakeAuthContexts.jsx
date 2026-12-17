@@ -14,7 +14,8 @@ function reducer(state, action) {
       return { ...state, user: action.payload, 
         isAuthenticated: true };
     case "logout":
-      return { ...state, user: null, isAuthenticated: false };
+      return { ...state, user: null, 
+        isAuthenticated: false };
     default:
        throw new Error("Unknown action type");
   }
