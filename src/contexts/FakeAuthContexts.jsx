@@ -33,7 +33,8 @@ function AuthProvider({ children }) {
   useReducer(reducer, InitialState);
 
   function login(email, password) {
-      if (email === FAKE_USER.email && password === FAKE_USER.password) 
+      if (email === FAKE_USER.email && 
+        password === FAKE_USER.password) 
         dispatch({ type: "login", payload: FAKE_USER });
       }
 
