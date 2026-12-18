@@ -21,9 +21,12 @@ function reducer(state, action) {
     case "loading":
       return { 
         ...state, isLoading: true };
-        
+
       case "cities/loaded":
-      return { ...state, isLoading: false, cities: action.payload };
+      return { 
+        ...state, isLoading: false, 
+        cities: action.payload };
+        
     case "city/loaded":
       return { ...state, isLoading: false, currentCity: action.payload };
     case "city/created":
