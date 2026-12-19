@@ -43,7 +43,7 @@ function reducer(state, action) {
         ...state, isLoading: false,
          cities: state.cities.filter((city) => city.id !== action.payload),
         currentCity: {} };
-        
+
     case "rejected":
       return { ...state, isLoading: false, error: action.payload };
   }
@@ -61,9 +61,13 @@ function CitiesProvider({ children }) {
       try {
         const res = await fetch(`${BASE_URL}/cities`);
         const data = await res.json();
-        dispatch({ type: "cities/loaded", payload: data });
+        dispatch({ 
+          type: "cities/loaded",
+           payload: data });
       } catch {
-        dispatch({ type: "rejected", payload: "There was an error loading data..." });
+        dispatch({
+           type: "rejected", 
+           payload: "There was an error loading data..." });
       }
     }
     fetchCities();
