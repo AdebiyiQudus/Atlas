@@ -103,7 +103,9 @@ function CitiesProvider({ children }) {
 
      // Fixed console.log so you can see the server response (including the ID)
      console.log(data);
-      dispatch({ type: "city/created", payload: data });
+      dispatch({ 
+        type: "city/created", 
+        payload: data });
 
     } catch {
       dispatch({ type: "rejected", payload: "There was an error creating the city..." });
