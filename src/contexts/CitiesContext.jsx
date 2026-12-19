@@ -121,7 +121,9 @@ function CitiesProvider({ children }) {
         method: "DELETE",
       });
 // Loop through the cities and filter out the deleted city by the ID clicked, then update the state
-      dispatch({ type: "city/deleted", payload: id });
+      dispatch({ 
+        type: "city/deleted", 
+        payload: id });
 
     } catch {
       dispatch({ type: "rejected", payload: "There was an error deleting the city..." });
