@@ -85,7 +85,9 @@ function CitiesProvider({ children }) {
         type: "city/loaded", 
         payload: data });
     } catch {
-      dispatch({ type: "rejected", payload: "There was an error fetching the city..." });
+      dispatch({ 
+        type: "rejected", 
+        payload: "There was an error fetching the city..." });
     } 
   }
 // Function to create a new city entry in the API and update the state
