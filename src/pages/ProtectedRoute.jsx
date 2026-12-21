@@ -10,10 +10,11 @@ function ProtectedRoute({ children }) {
 
   useEffect(() => {
     if (!isAuthenticated) {
-      navigate("/login");
+      navigate("/");
     }
-  }, [isAuthenticated, navigate]);
-  return children
+  }, [isAuthenticated, navigate]
+);
+  return isAuthenticated ? children : null;
 }
 
-export default ProtectedRoute
+export default ProtectedRoute;
