@@ -4,7 +4,7 @@ import { useAuth } from "../contexts/FakeAuthContexts";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 
-function ProtectedRoute() {
+function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
