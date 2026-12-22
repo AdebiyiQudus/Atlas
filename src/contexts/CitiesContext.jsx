@@ -129,7 +129,8 @@ function CitiesProvider({ children }) {
         payload: id });
 
     } catch {
-      dispatch({ type: "rejected", payload: "There was an error deleting the city..." });
+      dispatch({ type: "rejected", 
+        payload: "There was an error deleting the city..." });
     }
   }
 
