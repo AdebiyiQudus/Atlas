@@ -110,7 +110,8 @@ function CitiesProvider({ children }) {
         payload: data });
 
     } catch {
-      dispatch({ type: "rejected", payload: "There was an error creating the city..." });
+      dispatch({ type: "rejected", 
+        payload: "There was an error creating the city..." });
     }
   }
    
