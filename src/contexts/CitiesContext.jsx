@@ -45,7 +45,8 @@ function reducer(state, action) {
         currentCity: {} };
 
     case "rejected":
-      return { ...state, isLoading: false, error: action.payload };
+      return { 
+        ...state, isLoading: false, error: action.payload };
   }
 }
 
@@ -155,8 +156,7 @@ function CitiesProvider({ children }) {
 function useCities() {
   const context = useContext(CitiesContext);
   if (context === undefined)
-    throw new Error
-  ("CitiesContext was used outside the CitiesProvider");
+    throw new Error("CitiesContext was used outside the CitiesProvider");
   return context;
 }
 
